@@ -1,0 +1,2964 @@
+# Let's create the complete job website for SMB GROUP
+# I'll create multiple files: index.html, jobs.html, apply.html, success.html, style.css, jobs-data.js
+
+import os
+
+output_dir = "/mnt/agents/output/smb-group-jobs"
+os.makedirs(output_dir, exist_ok=True)
+
+# ============================================
+# style.css - Modern RTL Arabic Design
+# ============================================
+css_content = """/* SMB GROUP - Job Portal Styles */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+
+:root {
+    --primary: #1a5f7a;
+    --primary-light: #2e8bc0;
+    --primary-dark: #0d3b4c;
+    --secondary: #e8b923;
+    --secondary-light: #f5d76e;
+    --accent: #c84b31;
+    --dark: #1a1a2e;
+    --darker: #0f0f1a;
+    --light: #f8f9fa;
+    --gray: #6c757d;
+    --gray-light: #e9ecef;
+    --success: #28a745;
+    --danger: #dc3545;
+    --warning: #ffc107;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow: 0 4px 15px rgba(0,0,0,0.15);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.2);
+    --radius: 12px;
+    --radius-lg: 20px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+    color: var(--light);
+    min-height: 100vh;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--darker);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-light);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.animate-fadeIn {
+    animation: fadeIn 1s ease forwards;
+}
+
+.animate-slideInRight {
+    animation: slideInRight 0.8s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 1rem 2rem;
+    background: rgba(15, 15, 26, 0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    padding: 0.7rem 2rem;
+    background: rgba(15, 15, 26, 0.98);
+    box-shadow: var(--shadow);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--light);
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    box-shadow: var(--shadow-sm);
+}
+
+.logo-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo-text span {
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--light);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 1rem;
+    left: 1rem;
+    height: 2px;
+    background: var(--secondary);
+    transform: scaleX(0);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    transform: scaleX(1);
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+.nav-cta {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white !important;
+    padding: 0.6rem 1.5rem !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+}
+
+.nav-cta::after {
+    display: none !important;
+}
+
+.nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(26, 95, 122, 0.4);
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--light);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 120px 2rem 4rem;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(ellipse at 20% 50%, rgba(26, 95, 122, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(232, 185, 35, 0.08) 0%, transparent 50%);
+}
+
+.hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 900px;
+    z-index: 1;
+    position: relative;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(26, 95, 122, 0.2);
+    border: 1px solid rgba(26, 95, 122, 0.3);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    color: var(--primary-light);
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.hero-badge .pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.hero-title .highlight {
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-desc {
+    font-size: 1.15rem;
+    color: var(--gray);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    box-shadow: 0 4px 20px rgba(26, 95, 122, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(26, 95, 122, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--light);
+    border: 2px solid rgba(255,255,255,0.15);
+}
+
+.btn-secondary:hover {
+    border-color: var(--secondary);
+    color: var(--secondary);
+    transform: translateY(-3px);
+}
+
+/* Stats Bar */
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: -3rem auto 0;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.stat-card {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+    transition: var(--transition);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    color: var(--gray);
+    font-size: 0.95rem;
+    margin-top: 0.3rem;
+}
+
+/* Section Styles */
+.section {
+    padding: 6rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-label {
+    display: inline-block;
+    background: rgba(26, 95, 122, 0.15);
+    color: var(--primary-light);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.section-desc {
+    color: var(--gray);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+}
+
+/* Why Join Us */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: var(--transition);
+}
+
+.feature-card:hover::before {
+    transform: scaleX(1);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(26, 95, 122, 0.3);
+    box-shadow: var(--shadow-lg);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.feature-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+.feature-desc {
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+/* Jobs Section */
+.jobs-filter {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+.filter-btn {
+    padding: 0.7rem 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    color: var(--gray);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(26, 95, 122, 0.3);
+}
+
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.job-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.job-card.featured {
+    border-color: var(--secondary);
+    background: linear-gradient(135deg, rgba(232, 185, 35, 0.05), rgba(255,255,255,0.03));
+}
+
+.job-card.featured::after {
+    content: 'مميزة';
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+    color: var(--dark);
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.job-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+}
+
+.job-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--light);
+    margin-bottom: 0.3rem;
+}
+
+.job-dept {
+    color: var(--primary-light);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.job-type {
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.job-type.full-time {
+    background: rgba(40, 167, 69, 0.15);
+    color: var(--success);
+}
+
+.job-type.part-time {
+    background: rgba(255, 193, 7, 0.15);
+    color: var(--warning);
+}
+
+.job-type.contract {
+    background: rgba(232, 185, 35, 0.15);
+    color: var(--secondary);
+}
+
+.job-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.job-detail {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+.job-detail i {
+    color: var(--primary-light);
+}
+
+.job-desc {
+    color: var(--gray);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.job-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.job-tag {
+    background: rgba(255,255,255,0.05);
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    color: var(--gray);
+}
+
+.job-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.job-salary {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+.job-btn {
+    padding: 0.6rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.job-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(26, 95, 122, 0.4);
+}
+
+/* Application Form */
+.apply-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+}
+
+.form-group {
+    margin-bottom: 1.8rem;
+}
+
+.form-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--light);
+}
+
+.form-label .required {
+    color: var(--accent);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    color: var(--light);
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26, 95, 122, 0.2);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--gray);
+}
+
+.form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236c757d' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 1rem center;
+    padding-left: 2.5rem;
+}
+
+.form-select option {
+    background: var(--dark);
+    color: var(--light);
+}
+
+.form-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.file-upload {
+    position: relative;
+}
+
+.file-upload input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.file-upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2rem;
+    background: rgba(255,255,255,0.03);
+    border: 2px dashed rgba(255,255,255,0.15);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.file-upload-label:hover {
+    border-color: var(--primary);
+    background: rgba(26, 95, 122, 0.05);
+}
+
+.file-upload-label i {
+    font-size: 2rem;
+    color: var(--primary-light);
+}
+
+.file-upload-label span {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+.form-submit {
+    width: 100%;
+    padding: 1.2rem;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+.form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(26, 95, 122, 0.4);
+}
+
+.form-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Success Page */
+.success-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.success-card {
+    text-align: center;
+    max-width: 500px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-lg);
+    padding: 4rem 3rem;
+}
+
+.success-icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--success), #34ce57);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    margin: 0 auto 2rem;
+    animation: pulse 2s ease infinite;
+}
+
+.success-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.success-desc {
+    color: var(--gray);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+/* Footer */
+.footer {
+    background: rgba(0,0,0,0.3);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 4rem 2rem 2rem;
+    margin-top: 4rem;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+}
+
+.footer-brand .logo {
+    margin-bottom: 1rem;
+}
+
+.footer-brand p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+.footer-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--light);
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    color: var(--gray);
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+    color: var(--secondary);
+    padding-right: 5px;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 3rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        background: rgba(15, 15, 26, 0.98);
+        flex-direction: column;
+        padding: 1rem 2rem;
+        gap: 0.5rem;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .hero {
+        padding: 100px 1.5rem 3rem;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+    
+    .section {
+        padding: 4rem 1.5rem;
+    }
+    
+    .jobs-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .footer-brand .logo {
+        justify-content: center;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--dark);
+    border: 1px solid var(--primary);
+    color: var(--light);
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    z-index: 9999;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* Job Detail Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg);
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 3rem;
+    transform: scale(0.9);
+    transition: var(--transition);
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    color: var(--accent);
+}
+"""
+
+with open(f"{output_dir}/style.css", "w", encoding="utf-8") as f:
+    f.write(css_content)
+
+print("✅ style.css created successfully!")
+# ============================================
+# index.html - Home Page
+# ============================================
+index_html = """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMB GROUP | الوظائف المتاحة</title>
+    <meta name="description" content="انضم لفريق SMB GROUP - شركة رائدة في مجال الأدوات المنزلية. تصفح الوظائف المتاحة وقدم الآن.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">SMB <span>GROUP</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">الرئيسية</a></li>
+                <li><a href="jobs.html">الوظائف المتاحة</a></li>
+                <li><a href="jobs.html" class="nav-cta">تقدم الآن</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                نحن نوظف الآن
+            </div>
+            <h1 class="hero-title">
+                انضم إلى <span class="highlight">SMB GROUP</span><br>
+                وابنِ مستقبلك معنا
+            </h1>
+            <p class="hero-desc">
+                شركة رائدة في مجال الأدوات المنزلية، نبحث عن مواهب متميزة لتنضم إلى فريقنا المتنامي. 
+                فرص وظيفية متنوعة في بيئة عمل محفزة ومهنية.
+            </p>
+            <div class="hero-buttons">
+                <a href="jobs.html" class="btn btn-primary">
+                    <i class="fas fa-briefcase"></i>
+                    تصفح الوظائف المتاحة
+                </a>
+                <a href="#about" class="btn btn-secondary">
+                    <i class="fas fa-info-circle"></i>
+                    تعرف علينا
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-card animate-fadeInUp delay-1">
+            <div class="stat-icon">🏢</div>
+            <div class="stat-number" data-count="15">0</div>
+            <div class="stat-label">فرع حول العالم</div>
+        </div>
+        <div class="stat-card animate-fadeInUp delay-2">
+            <div class="stat-icon">👥</div>
+            <div class="stat-number" data-count="500">0</div>
+            <div class="stat-label">موظف</div>
+        </div>
+        <div class="stat-card animate-fadeInUp delay-3">
+            <div class="stat-icon">🛒</div>
+            <div class="stat-number" data-count="10000">0</div>
+            <div class="stat-label">منتج متوفر</div>
+        </div>
+        <div class="stat-card animate-fadeInUp delay-4">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-number" data-count="25">0</div>
+            <div class="stat-label">سنة خبرة</div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="section-header">
+            <span class="section-label">من نحن</span>
+            <h2 class="section-title">SMB GROUP</h2>
+            <p class="section-desc">
+                شركة رائدة في مجال استيراد وتسويق الأدوات المنزلية منذ عام 1999. 
+                نقدم منتجات عالية الجودة تلبي احتياجات كل بيت مصري.
+            </p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card animate-fadeInUp">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">رؤيتنا</h3>
+                <p class="feature-desc">
+                    أن نكون الخيار الأول للأسرة المصرية في الأدوات المنزلية من خلال تقديم منتجات متميزة 
+                    بأسعار تنافسية وخدمة عملاء لا تُضاهى.
+                </p>
+            </div>
+            <div class="feature-card animate-fadeInUp delay-1">
+                <div class="feature-icon">💡</div>
+                <h3 class="feature-title">رسالتنا</h3>
+                <p class="feature-desc">
+                    توفير أحدث المنتجات المنزلية العالمية بجودة عالية وأسعار مناسبة، 
+                    مع الالتزام بأعلى معايير الجودة والسلامة.
+                </p>
+            </div>
+            <div class="feature-card animate-fadeInUp delay-2">
+                <div class="feature-icon">🏆</div>
+                <h3 class="feature-title">قيمنا</h3>
+                <p class="feature-desc">
+                    الجودة، المصداقية، الابتكار، والتميز في خدمة العملاء. نؤمن بأن نجاحنا 
+                    يبدأ من فريق عمل متميز ومحفز.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Join Us -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-label">لماذا تنضم إلينا؟</span>
+            <h2 class="section-title">مزايا العمل في SMB GROUP</h2>
+            <p class="section-desc">
+                نقدم لموظفينا بيئة عمل محفزة ومزايا تنافسية تجعلنا من أفضل أماكن العمل في مصر
+            </p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card animate-fadeInUp">
+                <div class="feature-icon">💰</div>
+                <h3 class="feature-title">رواتب تنافسية</h3>
+                <p class="feature-desc">
+                    نقدم رواتب مجزية تتناسب مع الخبرة والكفاءة، بالإضافة إلى حوافز شهرية 
+                    وسنوية متميزة.
+                </p>
+            </div>
+            <div class="feature-card animate-fadeInUp delay-1">
+                <div class="feature-icon">📈</div>
+                <h3 class="feature-title">فرص النمو</h3>
+                <p class="feature-desc">
+                    خطط تدريب وتطوير مستمرة، مع فرص ترقية حقيقية داخل الشركة 
+                    بناءً على الأداء والإنجاز.
+                </p>
+            </div>
+            <div class="feature-card animate-fadeInUp delay-2">
+                <div class="feature-icon">🏥</div>
+                <h3 class="feature-title">تأمين صحي</h3>
+                <p class="feature-desc">
+                    تأمين صحي شامل للموظف وأسرته، يغطي أفضل المستشفيات والمراكز الطبية 
+                    في مصر.
+                </p>
+            </div>
+            <div class="feature-card animate-fadeInUp">
+                <div class="feature-icon">🎓</div>
+                <h3 class="feature-title">تدريب وتطوير</h3>
+                <p class="feature-desc">
+                    برامج تدريبية متخصصة في المبيعات، التسويق، وإدارة المخازن، 
+                    بالإضافة إلى دورات في اللغات والمهارات الشخصية.
+                </p>
+            </div>
+            <div class="feature-card animate-fadeInUp delay-1">
+                <div class="feature-icon">🌴</div>
+                <h3 class="feature-title">إجازات مدفوعة</h3>
+                <p class="feature-desc">
+                    إجازات سنوية مدفوعة بالإضافة إلى إجازات رسمية، وإجازات خاصة 
+                    للمناسبات الاجتماعية.
+                </p>
+            </div>
+            <div class="feature-card animate-fadeInUp delay-2">
+                <div class="feature-icon">🎁</div>
+                <h3 class="feature-title">خصومات الموظفين</h3>
+                <p class="feature-desc">
+                    خصومات خاصة على منتجات الشركة للموظفين وأسرهم، بالإضافة إلى 
+                    هدايا في المناسبات الخاصة.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="text-align: center;">
+        <div style="background: linear-gradient(135deg, rgba(26,95,122,0.2), rgba(232,185,35,0.1)); border-radius: var(--radius-lg); padding: 4rem 2rem; border: 1px solid rgba(255,255,255,0.08);">
+            <h2 class="section-title" style="margin-bottom: 1rem;">مستعد تبدأ رحلتك المهنية؟</h2>
+            <p class="section-desc" style="margin-bottom: 2rem;">
+                تصفح الوظائف المتاحة الآن وقدم على الوظيفة المناسبة لك
+            </p>
+            <a href="jobs.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 1.2rem 3rem;">
+                <i class="fas fa-rocket"></i>
+                اكتشف الوظائف المتاحة
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">S</div>
+                    <div class="logo-text">SMB <span>GROUP</span></div>
+                </a>
+                <p>
+                    شركة رائدة في مجال الأدوات المنزلية منذ عام 1999. 
+                    نقدم منتجات عالية الجودة لكل بيت مصري.
+                </p>
+            </div>
+            <div>
+                <h4 class="footer-title">روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="jobs.html">الوظائف المتاحة</a></li>
+                    <li><a href="jobs.html">تقدم الآن</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">تواصل معنا</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:mohamedelsqry22@gmail.com"><i class="fas fa-envelope"></i> mohamedelsqry22@gmail.com</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> 0100-XXX-XXXX</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">تابعنا</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> لينكد إن</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> إنستجرام</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 SMB GROUP. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 6 + 's';
+            particle.style.animationDuration = (4 + Math.random() * 4) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.stat-number');
+        const observerOptions = { threshold: 0.5 };
+        
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-count'));
+                    const duration = 2000;
+                    const step = target / (duration / 16);
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        current += step;
+                        if (current < target) {
+                            counter.textContent = Math.floor(current).toLocaleString();
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target.toLocaleString() + '+';
+                        }
+                    };
+                    
+                    updateCounter();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, observerOptions);
+        
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // Scroll Animations
+        const animateElements = document.querySelectorAll('.animate-fadeInUp, .animate-slideInRight');
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        animateElements.forEach(el => scrollObserver.observe(el));
+    </script>
+</body>
+</html>
+"""
+
+with open(f"{output_dir}/index.html", "w", encoding="utf-8") as f:
+    f.write(index_html)
+
+print("✅ index.html created successfully!")
+# ============================================
+# jobs.html - Jobs Listing Page
+# ============================================
+jobs_html = """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوظائف المتاحة | SMB GROUP</title>
+    <meta name="description" content="تصفح الوظائف المتاحة في SMB GROUP - شركة الأدوات المنزلية. قدم الآن على الوظيفة المناسبة لك.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">SMB <span>GROUP</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="jobs.html" class="active">الوظائف المتاحة</a></li>
+                <li><a href="jobs.html" class="nav-cta">تقدم الآن</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="hero" style="min-height: 50vh; padding-top: 120px;">
+        <div class="hero-bg"></div>
+        <div class="hero-content" style="max-width: 800px;">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                فرص وظيفية متاحة
+            </div>
+            <h1 class="hero-title">
+                الوظائف <span class="highlight">المتاحة</span>
+            </h1>
+            <p class="hero-desc">
+                اكتشف فرصتك المهنية المثالية في SMB GROUP. نبحث دائماً عن مواهب متميزة 
+                لتنضم إلى فريقنا المتنامي في مجال الأدوات المنزلية.
+            </p>
+        </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-label">فرص العمل</span>
+            <h2 class="section-title">تصفح الوظائف المتاحة</h2>
+            <p class="section-desc">
+                اختر القسم المناسب أو تصفح جميع الوظائف المتاحة
+            </p>
+        </div>
+
+        <!-- Filters -->
+        <div class="jobs-filter">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="sales">المبيعات</button>
+            <button class="filter-btn" data-filter="marketing">التسويق</button>
+            <button class="filter-btn" data-filter="warehouse">المخازن</button>
+            <button class="filter-btn" data-filter="customer-service">خدمة العملاء</button>
+            <button class="filter-btn" data-filter="admin">الإدارة</button>
+        </div>
+
+        <!-- Jobs Grid -->
+        <div class="jobs-grid" id="jobsGrid">
+            <!-- Job 1: Sales Supervisor -->
+            <div class="job-card featured" data-category="sales">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">مشرف مبيعات</h3>
+                        <span class="job-dept">قسم المبيعات</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 5+ سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> بكالوريوس</span>
+                </div>
+                <p class="job-desc">
+                    نبحث عن مشرف مبيعات ذو خبرة في مجال الأدوات المنزلية. المسؤول عن إدارة فريق المبيعات، 
+                    تحقيق الأهداف الشهرية، وتطوير علاقات العملاء.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">إدارة فريق</span>
+                    <span class="job-tag">مهارات تواصل</span>
+                    <span class="job-tag">تخطيط مبيعات</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 8,000 - 12,000 ج.م</span>
+                    <a href="apply.html?job=sales-supervisor" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 2: Sales Representative -->
+            <div class="job-card" data-category="sales">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">مندوب مبيعات</h3>
+                        <span class="job-dept">قسم المبيعات</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة / الجيزة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 1-3 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> دبلوم فأعلى</span>
+                </div>
+                <p class="job-desc">
+                    مطلوب مندوب مبيعات نشيط للعمل في مجال الأدوات المنزلية. المسؤول عن زيارة العملاء، 
+                    عرض المنتجات، وتحقيق المبيعات المستهدفة.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">مهارات بيع</span>
+                    <span class="job-tag">رخصة قيادة</span>
+                    <span class="job-tag">عمل ميداني</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 4,000 - 6,000 ج.م + عمولة</span>
+                    <a href="apply.html?job=sales-rep" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 3: Digital Marketing Specialist -->
+            <div class="job-card featured" data-category="marketing">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">أخصائي تسويق رقمي</h3>
+                        <span class="job-dept">قسم التسويق</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 2-4 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> بكالوريوس تسويق</span>
+                </div>
+                <p class="job-desc">
+                    نبحث عن أخصائي تسويق رقمي متميز لإدارة حملاتنا الإعلانية على السوشيال ميديا، 
+                    إدارة المحتوى، وتحليل أداء الحملات.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">فيسبوك آدز</span>
+                    <span class="job-tag">SEO</span>
+                    <span class="job-tag">محتوى</span>
+                    <span class="job-tag">تحليل بيانات</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 7,000 - 10,000 ج.م</span>
+                    <a href="apply.html?job=digital-marketing" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 4: Warehouse Supervisor -->
+            <div class="job-card" data-category="warehouse">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">مشرف مخازن</h3>
+                        <span class="job-dept">قسم المخازن</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 3-5 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> بكالوريوس / دبلوم</span>
+                </div>
+                <p class="job-desc">
+                    مطلوب مشرف مخازن ذو خبرة في إدارة المخزون، الجرد الدوري، وتنظيم عمليات الاستلام والتسليم. 
+                    خبرة في نظام ERP يفضل.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">إدارة مخزون</span>
+                    <span class="job-tag">ERP</span>
+                    <span class="job-tag">تنظيم</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 6,000 - 9,000 ج.م</span>
+                    <a href="apply.html?job=warehouse-supervisor" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 5: Warehouse Worker -->
+            <div class="job-card" data-category="warehouse">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">عامل مخازن</h3>
+                        <span class="job-dept">قسم المخازن</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 0-2 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> ثانوية عامة</span>
+                </div>
+                <p class="job-desc">
+                    مطلوب عامل مخازن للعمل في مستودع الأدوات المنزلية. المسؤول عن استلام البضاعة، 
+                    التخزين، والتجهيز للتوصيل.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">عمل يدوي</span>
+                    <span class="job-tag">دقة</span>
+                    <span class="job-tag">لياقة بدنية</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 3,500 - 4,500 ج.م</span>
+                    <a href="apply.html?job=warehouse-worker" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 6: Customer Service Representative -->
+            <div class="job-card" data-category="customer-service">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">ممثل خدمة عملاء</h3>
+                        <span class="job-dept">خدمة العملاء</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 1-3 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> ثانوية فأعلى</span>
+                </div>
+                <p class="job-desc">
+                    نبحث عن ممثل خدمة عملاء لطيف ومحترف للرد على استفسارات العملاء، حل المشكلات، 
+                    ومتابعة الشكاوى عبر الهاتف والإيميل.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">مهارات تواصل</span>
+                    <span class="job-tag">صبر</span>
+                    <span class="job-tag">حل مشكلات</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 4,000 - 5,500 ج.م</span>
+                    <a href="apply.html?job=customer-service" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 7: HR Coordinator -->
+            <div class="job-card" data-category="admin">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">منسق موارد بشرية</h3>
+                        <span class="job-dept">الموارد البشرية</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 2-4 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> بكالوريوس</span>
+                </div>
+                <p class="job-desc">
+                    مطلوب منسق موارد بشرية للمساعدة في عمليات التوظيف، متابعة شؤون الموظفين، 
+                    وتنظيم الملفات والوثائق.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">توظيف</span>
+                    <span class="job-tag">تنظيم</span>
+                    <span class="job-tag">سرية</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 5,000 - 7,000 ج.م</span>
+                    <a href="apply.html?job=hr-coordinator" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 8: Accountant -->
+            <div class="job-card" data-category="admin">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">محاسب</h3>
+                        <span class="job-dept">المالية</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 2-5 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> بكالوريوس محاسبة</span>
+                </div>
+                <p class="job-desc">
+                    نبحث عن محاسب ذو خبرة في المحاسبة المالية، المقبوضات والمدفوعات، 
+                    وإعداد التقارير المالية الشهرية.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">محاسبة</span>
+                    <span class="job-tag">Excel</span>
+                    <span class="job-tag">تقارير</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 5,500 - 8,000 ج.م</span>
+                    <a href="apply.html?job=accountant" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 9: Graphic Designer -->
+            <div class="job-card" data-category="marketing">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">مصمم جرافيك</h3>
+                        <span class="job-dept">قسم التسويق</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 2-4 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> بكالوريوس فنون</span>
+                </div>
+                <p class="job-desc">
+                    مطلوب مصمم جرافيك مبدع لتصميم المواد التسويقية، الإعلانات، منشورات السوشيال ميديا، 
+                    وكتالوجات المنتجات.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">Photoshop</span>
+                    <span class="job-tag">Illustrator</span>
+                    <span class="job-tag">إبداع</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 5,000 - 7,500 ج.م</span>
+                    <a href="apply.html?job=graphic-designer" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 10: Driver -->
+            <div class="job-card" data-category="warehouse">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">سائق توصيل</h3>
+                        <span class="job-dept">التوصيل واللوجستيات</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 2+ سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> ثانوية عامة</span>
+                </div>
+                <p class="job-desc">
+                    مطلوب سائق توصيل مسؤول لتوصيل الأدوات المنزلية للعملاء والفروع. يجب امتلاك 
+                    رخصة قيادة سارية ومعرفة جيدة بشوارع القاهرة.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">رخصة قيادة</span>
+                    <span class="job-tag">معرفة طرق</span>
+                    <span class="job-tag">أمانة</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 3,500 - 5,000 ج.م + بدل بنزين</span>
+                    <a href="apply.html?job=driver" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">S</div>
+                    <div class="logo-text">SMB <span>GROUP</span></div>
+                </a>
+                <p>
+                    شركة رائدة في مجال الأدوات المنزلية منذ عام 1999. 
+                    نقدم منتجات عالية الجودة لكل بيت مصري.
+                </p>
+            </div>
+            <div>
+                <h4 class="footer-title">روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="jobs.html">الوظائف المتاحة</a></li>
+                    <li><a href="jobs.html">تقدم الآن</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">تواصل معنا</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:mohamedelsqry22@gmail.com"><i class="fas fa-envelope"></i> mohamedelsqry22@gmail.com</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> 0100-XXX-XXXX</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">تابعنا</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> لينكد إن</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> إنستجرام</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 SMB GROUP. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Job Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const jobCards = document.querySelectorAll('.job-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                jobCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeInUp 0.5s ease forwards';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Scroll Animations
+        const animateElements = document.querySelectorAll('.job-card');
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        animateElements.forEach(el => scrollObserver.observe(el));
+    </script>
+</body>
+</html>
+"""
+
+with open(f"{output_dir}/jobs.html", "w", encoding="utf-8") as f:
+    f.write(jobs_html)
+
+print("✅ jobs.html created successfully!")
+import os
+
+output_dir = "/mnt/agents/output/smb-group-jobs"
+os.makedirs(output_dir, exist_ok=True)
+
+# ============================================
+# jobs.html - Jobs Listing Page
+# ============================================
+jobs_html = """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوظائف المتاحة | SMB GROUP</title>
+    <meta name="description" content="تصفح الوظائف المتاحة في SMB GROUP - شركة الأدوات المنزلية. قدم الآن على الوظيفة المناسبة لك.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">SMB <span>GROUP</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="jobs.html" class="active">الوظائف المتاحة</a></li>
+                <li><a href="jobs.html" class="nav-cta">تقدم الآن</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="hero" style="min-height: 50vh; padding-top: 120px;">
+        <div class="hero-bg"></div>
+        <div class="hero-content" style="max-width: 800px;">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                فرص وظيفية متاحة
+            </div>
+            <h1 class="hero-title">
+                الوظائف <span class="highlight">المتاحة</span>
+            </h1>
+            <p class="hero-desc">
+                اكتشف فرصتك المهنية المثالية في SMB GROUP. نبحث دائماً عن مواهب متميزة 
+                لتنضم إلى فريقنا المتنامي في مجال الأدوات المنزلية.
+            </p>
+        </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-label">فرص العمل</span>
+            <h2 class="section-title">تصفح الوظائف المتاحة</h2>
+            <p class="section-desc">
+                اختر القسم المناسب أو تصفح جميع الوظائف المتاحة
+            </p>
+        </div>
+
+        <!-- Filters -->
+        <div class="jobs-filter">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="sales">المبيعات</button>
+            <button class="filter-btn" data-filter="marketing">التسويق</button>
+            <button class="filter-btn" data-filter="warehouse">المخازن</button>
+            <button class="filter-btn" data-filter="customer-service">خدمة العملاء</button>
+            <button class="filter-btn" data-filter="admin">الإدارة</button>
+        </div>
+
+        <!-- Jobs Grid -->
+        <div class="jobs-grid" id="jobsGrid">
+            <!-- Job 1: Sales Supervisor -->
+            <div class="job-card featured" data-category="sales">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">مشرف مبيعات</h3>
+                        <span class="job-dept">قسم المبيعات</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 5+ سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> بكالوريوس</span>
+                </div>
+                <p class="job-desc">
+                    نبحث عن مشرف مبيعات ذو خبرة في مجال الأدوات المنزلية. المسؤول عن إدارة فريق المبيعات، 
+                    تحقيق الأهداف الشهرية، وتطوير علاقات العملاء.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">إدارة فريق</span>
+                    <span class="job-tag">مهارات تواصل</span>
+                    <span class="job-tag">تخطيط مبيعات</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 8,000 - 12,000 ج.م</span>
+                    <a href="apply.html?job=sales-supervisor" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 2: Sales Representative -->
+            <div class="job-card" data-category="sales">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">مندوب مبيعات</h3>
+                        <span class="job-dept">قسم المبيعات</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة / الجيزة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 1-3 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> دبلوم فأعلى</span>
+                </div>
+                <p class="job-desc">
+                    مطلوب مندوب مبيعات نشيط للعمل في مجال الأدوات المنزلية. المسؤول عن زيارة العملاء، 
+                    عرض المنتجات، وتحقيق المبيعات المستهدفة.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">مهارات بيع</span>
+                    <span class="job-tag">رخصة قيادة</span>
+                    <span class="job-tag">عمل ميداني</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 4,000 - 6,000 ج.م + عمولة</span>
+                    <a href="apply.html?job=sales-rep" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 3: Digital Marketing Specialist -->
+            <div class="job-card featured" data-category="marketing">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">أخصائي تسويق رقمي</h3>
+                        <span class="job-dept">قسم التسويق</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 2-4 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> بكالوريوس تسويق</span>
+                </div>
+                <p class="job-desc">
+                    نبحث عن أخصائي تسويق رقمي متميز لإدارة حملاتنا الإعلانية على السوشيال ميديا، 
+                    إدارة المحتوى، وتحليل أداء الحملات.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">فيسبوك آدز</span>
+                    <span class="job-tag">SEO</span>
+                    <span class="job-tag">محتوى</span>
+                    <span class="job-tag">تحليل بيانات</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 7,000 - 10,000 ج.م</span>
+                    <a href="apply.html?job=digital-marketing" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 4: Warehouse Supervisor -->
+            <div class="job-card" data-category="warehouse">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">مشرف مخازن</h3>
+                        <span class="job-dept">قسم المخازن</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 3-5 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> بكالوريوس / دبلوم</span>
+                </div>
+                <p class="job-desc">
+                    مطلوب مشرف مخازن ذو خبرة في إدارة المخزون، الجرد الدوري، وتنظيم عمليات الاستلام والتسليم. 
+                    خبرة في نظام ERP يفضل.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">إدارة مخزون</span>
+                    <span class="job-tag">ERP</span>
+                    <span class="job-tag">تنظيم</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 6,000 - 9,000 ج.م</span>
+                    <a href="apply.html?job=warehouse-supervisor" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 5: Warehouse Worker -->
+            <div class="job-card" data-category="warehouse">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">عامل مخازن</h3>
+                        <span class="job-dept">قسم المخازن</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 0-2 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> ثانوية عامة</span>
+                </div>
+                <p class="job-desc">
+                    مطلوب عامل مخازن للعمل في مستودع الأدوات المنزلية. المسؤول عن استلام البضاعة، 
+                    التخزين، والتجهيز للتوصيل.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">عمل يدوي</span>
+                    <span class="job-tag">دقة</span>
+                    <span class="job-tag">لياقة بدنية</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 3,500 - 4,500 ج.م</span>
+                    <a href="apply.html?job=warehouse-worker" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 6: Customer Service Representative -->
+            <div class="job-card" data-category="customer-service">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">ممثل خدمة عملاء</h3>
+                        <span class="job-dept">خدمة العملاء</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 1-3 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> ثانوية فأعلى</span>
+                </div>
+                <p class="job-desc">
+                    نبحث عن ممثل خدمة عملاء لطيف ومحترف للرد على استفسارات العملاء، حل المشكلات، 
+                    ومتابعة الشكاوى عبر الهاتف والإيميل.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">مهارات تواصل</span>
+                    <span class="job-tag">صبر</span>
+                    <span class="job-tag">حل مشكلات</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 4,000 - 5,500 ج.م</span>
+                    <a href="apply.html?job=customer-service" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 7: HR Coordinator -->
+            <div class="job-card" data-category="admin">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">منسق موارد بشرية</h3>
+                        <span class="job-dept">الموارد البشرية</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 2-4 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> بكالوريوس</span>
+                </div>
+                <p class="job-desc">
+                    مطلوب منسق موارد بشرية للمساعدة في عمليات التوظيف، متابعة شؤون الموظفين، 
+                    وتنظيم الملفات والوثائق.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">توظيف</span>
+                    <span class="job-tag">تنظيم</span>
+                    <span class="job-tag">سرية</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 5,000 - 7,000 ج.م</span>
+                    <a href="apply.html?job=hr-coordinator" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 8: Accountant -->
+            <div class="job-card" data-category="admin">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">محاسب</h3>
+                        <span class="job-dept">المالية</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 2-5 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> بكالوريوس محاسبة</span>
+                </div>
+                <p class="job-desc">
+                    نبحث عن محاسب ذو خبرة في المحاسبة المالية، المقبوضات والمدفوعات، 
+                    وإعداد التقارير المالية الشهرية.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">محاسبة</span>
+                    <span class="job-tag">Excel</span>
+                    <span class="job-tag">تقارير</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 5,500 - 8,000 ج.م</span>
+                    <a href="apply.html?job=accountant" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 9: Graphic Designer -->
+            <div class="job-card" data-category="marketing">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">مصمم جرافيك</h3>
+                        <span class="job-dept">قسم التسويق</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 2-4 سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> بكالوريوس فنون</span>
+                </div>
+                <p class="job-desc">
+                    مطلوب مصمم جرافيك مبدع لتصميم المواد التسويقية، الإعلانات، منشورات السوشيال ميديا، 
+                    وكتالوجات المنتجات.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">Photoshop</span>
+                    <span class="job-tag">Illustrator</span>
+                    <span class="job-tag">إبداع</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 5,000 - 7,500 ج.م</span>
+                    <a href="apply.html?job=graphic-designer" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Job 10: Driver -->
+            <div class="job-card" data-category="warehouse">
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">سائق توصيل</h3>
+                        <span class="job-dept">التوصيل واللوجستيات</span>
+                    </div>
+                    <span class="job-type full-time">دوام كامل</span>
+                </div>
+                <div class="job-details">
+                    <span class="job-detail"><i class="fas fa-map-marker-alt"></i> القاهرة</span>
+                    <span class="job-detail"><i class="fas fa-clock"></i> 2+ سنوات خبرة</span>
+                    <span class="job-detail"><i class="fas fa-graduation-cap"></i> ثانوية عامة</span>
+                </div>
+                <p class="job-desc">
+                    مطلوب سائق توصيل مسؤول لتوصيل الأدوات المنزلية للعملاء والفروع. يجب امتلاك 
+                    رخصة قيادة سارية ومعرفة جيدة بشوارع القاهرة.
+                </p>
+                <div class="job-tags">
+                    <span class="job-tag">رخصة قيادة</span>
+                    <span class="job-tag">معرفة طرق</span>
+                    <span class="job-tag">أمانة</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-salary">💰 3,500 - 5,000 ج.م + بدل بنزين</span>
+                    <a href="apply.html?job=driver" class="job-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        قدم الآن
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">S</div>
+                    <div class="logo-text">SMB <span>GROUP</span></div>
+                </a>
+                <p>
+                    شركة رائدة في مجال الأدوات المنزلية منذ عام 1999. 
+                    نقدم منتجات عالية الجودة لكل بيت مصري.
+                </p>
+            </div>
+            <div>
+                <h4 class="footer-title">روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="jobs.html">الوظائف المتاحة</a></li>
+                    <li><a href="jobs.html">تقدم الآن</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">تواصل معنا</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:mohamedelsqry22@gmail.com"><i class="fas fa-envelope"></i> mohamedelsqry22@gmail.com</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> 0100-XXX-XXXX</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">تابعنا</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> لينكد إن</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> إنستجرام</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 SMB GROUP. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Job Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const jobCards = document.querySelectorAll('.job-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                jobCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeInUp 0.5s ease forwards';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Scroll Animations
+        const animateElements = document.querySelectorAll('.job-card');
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        animateElements.forEach(el => scrollObserver.observe(el));
+    </script>
+</body>
+</html>
+"""
+
+with open(f"{output_dir}/jobs.html", "w", encoding="utf-8") as f:
+    f.write(jobs_html)
+
+print("✅ jobs.html created successfully!")
+# ============================================
+# apply.html - Job Application Form
+# ============================================
+apply_html = """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقديم على وظيفة | SMB GROUP</title>
+    <meta name="description" content="قدم على وظيفتك في SMB GROUP - شركة الأدوات المنزلية. املأ النموذج وسنتواصل معك قريباً.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">SMB <span>GROUP</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="jobs.html">الوظائف المتاحة</a></li>
+                <li><a href="jobs.html" class="nav-cta">تقدم الآن</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Application Form Section -->
+    <section class="section" style="padding-top: 120px;">
+        <div class="section-header">
+            <span class="section-label">نموذج التقديم</span>
+            <h2 class="section-title">قدم على وظيفتك الآن</h2>
+            <p class="section-desc">
+                املأ البيانات التالية وسيقوم فريق الموارد البشرية بمراجعتها والتواصل معك في أقرب وقت
+            </p>
+        </div>
+
+        <div class="apply-section">
+            <div class="form-card">
+                <form id="applicationForm" name="job-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="success.html">
+                    <!-- Netlify Hidden Fields -->
+                    <input type="hidden" name="form-name" value="job-application">
+                    <p style="display: none;">
+                        <label>Don't fill this out if you're human: <input name="bot-field"></label>
+                    </p>
+                    
+                    <!-- Selected Job (Auto-filled) -->
+                    <div class="form-group">
+                        <label class="form-label">الوظيفة المتقدم لها <span class="required">*</span></label>
+                        <select class="form-select" name="job_position" id="jobPosition" required>
+                            <option value="">اختر الوظيفة</option>
+                            <option value="مشرف مبيعات">مشرف مبيعات</option>
+                            <option value="مندوب مبيعات">مندوب مبيعات</option>
+                            <option value="أخصائي تسويق رقمي">أخصائي تسويق رقمي</option>
+                            <option value="مشرف مخازن">مشرف مخازن</option>
+                            <option value="عامل مخازن">عامل مخازن</option>
+                            <option value="ممثل خدمة عملاء">ممثل خدمة عملاء</option>
+                            <option value="منسق موارد بشرية">منسق موارد بشرية</option>
+                            <option value="محاسب">محاسب</option>
+                            <option value="مصمم جرافيك">مصمم جرافيك</option>
+                            <option value="سائق توصيل">سائق توصيل</option>
+                        </select>
+                    </div>
+
+                    <!-- Personal Info -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">الاسم الكامل <span class="required">*</span></label>
+                            <input type="text" class="form-input" name="full_name" placeholder="أدخل اسمك بالكامل" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">تاريخ الميلاد <span class="required">*</span></label>
+                            <input type="date" class="form-input" name="birth_date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">رقم الهاتف <span class="required">*</span></label>
+                            <input type="tel" class="form-input" name="phone" placeholder="مثال: 01001234567" pattern="[0-9]{11}" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">البريد الإلكتروني <span class="required">*</span></label>
+                            <input type="email" class="form-input" name="email" placeholder="example@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">الجنسية</label>
+                            <select class="form-select" name="nationality">
+                                <option value="مصري">مصري</option>
+                                <option value="سعودي">سعودي</option>
+                                <option value="إماراتي">إماراتي</option>
+                                <option value="كويتي">كويتي</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">الحالة الاجتماعية</label>
+                            <select class="form-select" name="marital_status">
+                                <option value="أعزب">أعزب / عزباء</option>
+                                <option value="متزوج">متزوج / متزوجة</option>
+                                <option value="مطلق">مطلق / مطلقة</option>
+                                <option value="أرمل">أرمل / أرملة</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">العنوان بالتفصيل <span class="required">*</span></label>
+                        <input type="text" class="form-input" name="address" placeholder="المدينة، الحي، الشارع، رقم العمارة" required>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="form-group">
+                        <label class="form-label">المؤهل الدراسي <span class="required">*</span></label>
+                        <select class="form-select" name="education" required>
+                            <option value="">اختر المؤهل</option>
+                            <option value="ثانوية عامة">ثانوية عامة</option>
+                            <option value="دبلوم">دبلوم</option>
+                            <option value="بكالوريوس">بكالوريوس</option>
+                            <option value="ماجستير">ماجستير</option>
+                            <option value="دكتوراه">دكتوراه</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">التخصص الدراسي</label>
+                        <input type="text" class="form-input" name="major" placeholder="مثال: إدارة أعمال، محاسبة، تسويق...">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">الجامعة / المعهد</label>
+                        <input type="text" class="form-input" name="university" placeholder="اسم الجامعة أو المعهد">
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">سنوات الخبرة <span class="required">*</span></label>
+                            <select class="form-select" name="experience_years" required>
+                                <option value="">اختر</option>
+                                <option value="0-1">أقل من سنة</option>
+                                <option value="1-3">1 - 3 سنوات</option>
+                                <option value="3-5">3 - 5 سنوات</option>
+                                <option value="5-10">5 - 10 سنوات</option>
+                                <option value="10+">أكثر من 10 سنوات</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">آخر مرتب (اختياري)</label>
+                            <input type="text" class="form-input" name="last_salary" placeholder="مثال: 5000 ج.م">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">الخبرات السابقة</label>
+                        <textarea class="form-textarea" name="previous_experience" placeholder="اذكر أهم الوظائف السابقة، اسم الشركة، المدة، والمسؤوليات..."></textarea>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="form-group">
+                        <label class="form-label">المهارات والقدرات</label>
+                        <textarea class="form-textarea" name="skills" placeholder="اذكر المهارات التقنية والشخصية التي تمتلكها..."></textarea>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="form-group">
+                        <label class="form-label">اللغات التي تجيدها</label>
+                        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" name="languages" value="العربية" checked style="width: 18px; height: 18px; accent-color: var(--primary);">
+                                <span>العربية</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" name="languages" value="الإنجليزية" style="width: 18px; height: 18px; accent-color: var(--primary);">
+                                <span>الإنجليزية</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" name="languages" value="الفرنسية" style="width: 18px; height: 18px; accent-color: var(--primary);">
+                                <span>الفرنسية</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="form-group">
+                        <label class="form-label">هل لديك رخصة قيادة؟</label>
+                        <select class="form-select" name="driving_license">
+                            <option value="لا">لا</option>
+                            <option value="رخصة خاصة">رخصة خاصة</option>
+                            <option value="رخصة مهنية">رخصة مهنية</option>
+                            <option value="كلاهما">كلاهما</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">هل يمكنك السفر أو الانتقال؟</label>
+                        <select class="form-select" name="relocation">
+                            <option value="لا">لا</option>
+                            <option value="داخل المحافظة">داخل المحافظة فقط</option>
+                            <option value="داخل الجمهورية">داخل الجمهورية</option>
+                            <option value="الخارج">الخارج أيضاً</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">تاريخ التوفر للعمل <span class="required">*</span></label>
+                        <input type="date" class="form-input" name="availability_date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">الراتب المتوقع (اختياري)</label>
+                        <input type="text" class="form-input" name="expected_salary" placeholder="مثال: 6000 - 8000 ج.م">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">لماذا تريد الانضمام لـ SMB GROUP؟</label>
+                        <textarea class="form-textarea" name="motivation" placeholder="اخبرنا لماذا ترى نفسك المناسب لهذه الوظيفة..."></textarea>
+                    </div>
+
+                    <!-- CV Upload -->
+                    <div class="form-group">
+                        <label class="form-label">السيرة الذاتية (CV) <span class="required">*</span></label>
+                        <div class="file-upload">
+                            <input type="file" name="cv" id="cvUpload" accept=".pdf,.doc,.docx" required>
+                            <label for="cvUpload" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>اسحب الملف هنا أو اضغط للاختيار</span>
+                                <small style="color: var(--gray);">PDF, DOC, DOCX (Max 5MB)</small>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Additional Documents -->
+                    <div class="form-group">
+                        <label class="form-label">مستندات إضافية (شهادات، خبرات...)</label>
+                        <div class="file-upload">
+                            <input type="file" name="additional_docs" id="docsUpload" accept=".pdf,.doc,.docx,.jpg,.png" multiple>
+                            <label for="docsUpload" class="file-upload-label">
+                                <i class="fas fa-paperclip"></i>
+                                <span>اختر الملفات الإضافية</span>
+                                <small style="color: var(--gray);">اختياري - PDF, DOC, JPG, PNG</small>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="form-group">
+                        <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" name="terms" required style="width: 18px; height: 18px; margin-top: 4px; accent-color: var(--primary);">
+                            <span style="font-size: 0.9rem; color: var(--gray);">
+                                أقر بأن جميع البيانات المذكورة صحيحة وأتحمل المسؤولية القانونية عن أي بيانات خاطئة. 
+                                أوافق على استخدام بياناتي لأغراض التوظيف فقط.
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="form-submit" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        إرسال الطلب
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">S</div>
+                    <div class="logo-text">SMB <span>GROUP</span></div>
+                </a>
+                <p>
+                    شركة رائدة في مجال الأدوات المنزلية منذ عام 1999. 
+                    نقدم منتجات عالية الجودة لكل بيت مصري.
+                </p>
+            </div>
+            <div>
+                <h4 class="footer-title">روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="jobs.html">الوظائف المتاحة</a></li>
+                    <li><a href="jobs.html">تقدم الآن</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">تواصل معنا</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:mohamedelsqry22@gmail.com"><i class="fas fa-envelope"></i> mohamedelsqry22@gmail.com</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> 0100-XXX-XXXX</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">تابعنا</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> لينكد إن</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> إنستجرام</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 SMB GROUP. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Auto-fill job from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobParam = urlParams.get('job');
+        const jobSelect = document.getElementById('jobPosition');
+        
+        const jobMapping = {
+            'sales-supervisor': 'مشرف مبيعات',
+            'sales-rep': 'مندوب مبيعات',
+            'digital-marketing': 'أخصائي تسويق رقمي',
+            'warehouse-supervisor': 'مشرف مخازن',
+            'warehouse-worker': 'عامل مخازن',
+            'customer-service': 'ممثل خدمة عملاء',
+            'hr-coordinator': 'منسق موارد بشرية',
+            'accountant': 'محاسب',
+            'graphic-designer': 'مصمم جرافيك',
+            'driver': 'سائق توصيل'
+        };
+        
+        if (jobParam && jobMapping[jobParam]) {
+            jobSelect.value = jobMapping[jobParam];
+        }
+
+        // File Upload Display
+        const cvUpload = document.getElementById('cvUpload');
+        const docsUpload = document.getElementById('docsUpload');
+        
+        cvUpload.addEventListener('change', function() {
+            const label = this.nextElementSibling;
+            if (this.files.length > 0) {
+                label.innerHTML = `<i class="fas fa-check-circle" style="color: var(--success);"></i><span>${this.files[0].name}</span><small style="color: var(--success);">تم اختيار الملف</small>`;
+            }
+        });
+        
+        docsUpload.addEventListener('change', function() {
+            const label = this.nextElementLabel;
+            if (this.files.length > 0) {
+                label.innerHTML = `<i class="fas fa-check-circle" style="color: var(--success);"></i><span>${this.files.length} ملفات مختارة</span><small style="color: var(--success);">تم الاختيار</small>`;
+            }
+        });
+
+        // Form Submit
+        const form = document.getElementById('applicationForm');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        form.addEventListener('submit', function(e) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span> جاري الإرسال...';
+        });
+    </script>
+</body>
+</html>
+"""
+
+with open(f"{output_dir}/apply.html", "w", encoding="utf-8") as f:
+    f.write(apply_html)
+
+print("✅ apply.html created successfully!")
+# ============================================
+# success.html - Success Page
+# ============================================
+success_html = """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تم إرسال الطلب بنجاح | SMB GROUP</title>
+    <meta name="description" content="تم إرسال طلبك بنجاح إلى SMB GROUP. سنتواصل معك قريباً.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">SMB <span>GROUP</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="jobs.html">الوظائف المتاحة</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Success Content -->
+    <div class="success-container">
+        <div class="success-card animate-fadeInUp">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h1 class="success-title">تم إرسال طلبك بنجاح! 🎉</h1>
+            <p class="success-desc">
+                شكراً لتقديمك على الوظيفة في <strong>SMB GROUP</strong>. 
+                تم استلام طلبك وسيقوم فريق الموارد البشرية بمراجعته في أقرب وقت.<br><br>
+                سنتواصل معك عبر البريد الإلكتروني أو الهاتف إذا تم اختيارك للمقابلة.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                <a href="jobs.html" class="btn btn-primary">
+                    <i class="fas fa-briefcase"></i>
+                    تصفح وظائف أخرى
+                </a>
+                <a href="index.html" class="btn btn-secondary">
+                    <i class="fas fa-home"></i>
+                    العودة للرئيسية
+                </a>
+            </div>
+            
+            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p style="color: var(--gray); font-size: 0.9rem;">
+                    <i class="fas fa-clock" style="color: var(--primary-light);"></i>
+                    وقت الاستجابة المتوقع: <strong>3-5 أيام عمل</strong>
+                </p>
+                <p style="color: var(--gray); font-size: 0.85rem; margin-top: 0.5rem;">
+                    إذا كان لديك أي استفسار، تواصل معنا على 
+                    <a href="mailto:mohamedelsqry22@gmail.com" style="color: var(--primary-light);">mohamedelsqry22@gmail.com</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
+"""
+
+with open(f"{output_dir}/success.html", "w", encoding="utf-8") as f:
+    f.write(success_html)
+
+# List all created files
+files = os.listdir(output_dir)
+print("✅ All files created successfully!")
+print("\n📁 Files in output directory:")
+for f in sorted(files):
+    filepath = os.path.join(output_dir, f)
+    size = os.path.getsize(filepath)
+    print(f"   📄 {f} ({size:,} bytes)")
